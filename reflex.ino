@@ -105,11 +105,10 @@ void setup() {
   createTestEvents();
   // FIXME: debug
   scheduleElectroMagnetsdrops(3000, 10000, electroMagnetPins);
-
   Serial.println("setup done");
 }
 
 void loop() {
-  readAllButtons();
+  ButtonsStatus buttonStatus = readAllButtons();
   executeScheduledEvents();
 }
