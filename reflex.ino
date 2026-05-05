@@ -1,6 +1,7 @@
 #include "scheduler.h"
 #include "buttons.h"
 #include "EM.h"
+#include "settings.h"
 
 // TODO: https://github.com/PaintYourDragon/Adafruit_GC9A01A/blob/main/examples/graphicstest/graphicstest.ino
 // TODO: move modes outside of this files
@@ -64,11 +65,6 @@ void scheduleElectroMagnetsdrops(const unsigned long min, const unsigned long ma
   }
 }
 
-// settings
-//  10 profiles with min drop time and max drop time
-void readSettings() {}
-void writeSettings() {}
-
 // + and - at the same time -> setup
 // profile choice, + and - will increase or decrease the selected profile
 // action will edit the selected profile, if no button for 3s, return to standby mode
@@ -95,6 +91,7 @@ void setup() {
   Serial.println("entering setup...");
 
   setupEM();
+  activateAllElectroMagnets();
 
   for (uint8_t i = 0; i < 3; i++) {
     pinMode(rbgLedPins[i], OUTPUT);
@@ -105,6 +102,7 @@ void setup() {
   createTestEvents();
   // FIXME: debug
   scheduleElectroMagnetsdrops(3000, 10000, electroMagnetPins);
+
   Serial.println("setup done");
 }
 

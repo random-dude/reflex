@@ -58,32 +58,13 @@ void offsetAllSchedules(const unsigned long duration) {
   }
 }
 
-// void scheduleElectroMagnetsdrops(const uint8_t min, const uint8_t max, uint8_t emPins[electroMagnetsCount]) {
-//   // first we shuffle the emPins array at random
-//   for (uint8_t i = 0; i < electroMagnetsCount; i++) {
-//     uint8_t n = random(0, electroMagnetsCount);
-//     const uint8_t currentPin = emPins[n];
-//     emPins[n] = emPins[i];
-//     emPins[i] = currentPin;
-//   }
-
-//   // then we schedule an event for each pin at a random delay between min and max
-//   for (uint8_t i = 0; i < electroMagnetsCount; i++) {
-//     const uint8_t delay = random(min, max);
-//     const unsigned long timestamp = millis()+delay;
-//     const uint8_t pin = emPins[i];
-//     scheduleEvent({timestamp, pin, LOW, false});
-//   }
-// }
-
-
 // FIXME: debug
 void createTestEvents() {
   Serial.println("initializing test events");
-  Event firstTestEvent = {millis()+2000 , 2, LOW, false };
+  Event firstTestEvent = { millis() + 2000, 2, LOW, false };
   scheduleEvent(firstTestEvent);
-  Event secondTestEvent = { millis()+4000, 4, LOW, false };
+  Event secondTestEvent = { millis() + 4000, 4, LOW, false };
   scheduleEvent(secondTestEvent);
-  Event thirdTestEvent = { millis()+6000, 5, LOW, false };
+  Event thirdTestEvent = { millis() + 6000, 5, LOW, false };
   scheduleEvent(thirdTestEvent);
 }
