@@ -2,6 +2,7 @@
 #include "buttons.h"
 #include "EM.h"
 #include "settings.h"
+#include "display.h"
 
 // TODO: https://github.com/PaintYourDragon/Adafruit_GC9A01A/blob/main/examples/graphicstest/graphicstest.ino
 // TODO: move modes outside of this files
@@ -74,18 +75,6 @@ void scheduleElectroMagnetsdrops(const unsigned long min, const unsigned long ma
 // no action for 5 s will set the value and return to the profile selected
 // no action for 3s will save and quit to standby mode
 
-// screen
-void showSplashScreen() {}
-void initiateCountDown() {}                                     // cooldown before play mode
-void showSetupProfileSelection(uint8_t currentProfileIndex) {}  // profile selection
-void showSetupMinForProfile(uint8_t profileIndex) {}            // min selection
-void showSetupMaxForProfile(uint8_t profileIndex) {}            // max selection
-void showStandbyMode(uint8_t value) {}                          // number of remaining drops
-void showGetSetMode(uint8_t value) {}                           // number of remaining drops
-void showPlayModeCountDown(uint8_t value) {}                    // number of remaining drops
-void showPauseMode(uint8_t value) {}                            // number of remaining drops
-void handleDisplay() {}
-
 void setup() {
   Serial.begin(9600);
   Serial.println("entering setup...");
@@ -98,6 +87,7 @@ void setup() {
   }
 
   setupButtons();
+  setupDisplay();
   clearScheduler();
   createTestEvents();
   // FIXME: debug
