@@ -35,7 +35,7 @@ void readButtonState(Button button) {
 // declare all buttons pins as inputs and reset state and debounce
 void setupButtons() {
   for (uint8_t i = 0; i < 3; i++) {
-    pinMode(buttons[i].pin, INPUT);
+    pinMode(buttons[i].pin, INPUT_PULLUP);
     buttons[i].lastState = digitalRead(buttons[i].pin);
     buttons[i].debouncedAt = millis();
   }
@@ -45,5 +45,11 @@ void setupButtons() {
 void readAllButtons() {
   for (uint8_t i = 0; i < 3; i++) {
     readButtonState(buttons[i]);
+  }
+  if(plusButton.lastState) Serial.println("  plus button pressed");
+  if(minusButton.lastState) Serial.println("  minus button pressed");
+  if(actionButton.lastState) Serial.println("  action button pressed");
+  if (plusButton.lastState && minusButton.lastState){
+    Serial.println("plus and minus pressed at the same time -> entering setup mode");
   }
 }

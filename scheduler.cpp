@@ -4,13 +4,6 @@
 
 #define EVENT_BUFFER_SIZE 50
 
-struct Event {
-  unsigned long timestamp;
-  uint8_t pin;
-  uint8_t state;
-  bool isDone;
-};
-
 Event scheduledEvents[EVENT_BUFFER_SIZE];
 uint8_t eventIndex = 0;
 
@@ -48,15 +41,45 @@ void executeScheduledEvents() {
 }
 
 // initializing buffer with inactive events
-void setupScheduler() {
+void clearScheduler() {
   for (uint8_t i = 0; i < EVENT_BUFFER_SIZE; i++) {
     scheduledEvents[i].isDone = true;
   }
 }
 
+void offsetAllSchedules(const unsigned long duration) {
+  const unsigned long currentTime = millis();
+  for (uint8_t i = 0; i < EVENT_BUFFER_SIZE; i++) {
+    if (!scheduledEvents[i].isDone && scheduledEvents[i].timestamp > currentTime) {
+      scheduledEvents[i].timestamp += duration;
+      Serial.print("  rescheduled event for ");
+      Serial.print(duration);
+      Serial.print(" ms ");
+    }
+  }
+}
+
+// void scheduleElectroMagnetsdrops(const uint8_t min, const uint8_t max, uint8_t emPins[electroMagnetsCount]) {
+//   // first we shuffle the emPins array at random
+//   for (uint8_t i = 0; i < electroMagnetsCount; i++) {
+//     uint8_t n = random(0, electroMagnetsCount);
+//     const uint8_t currentPin = emPins[n];
+//     emPins[n] = emPins[i];
+//     emPins[i] = currentPin;
+//   }
+
+//   // then we schedule an event for each pin at a random delay between min and max
+//   for (uint8_t i = 0; i < electroMagnetsCount; i++) {
+//     const uint8_t delay = random(min, max);
+//     const unsigned long timestamp = millis()+delay;
+//     const uint8_t pin = emPins[i];
+//     scheduleEvent({timestamp, pin, LOW, false});
+//   }
+// }
+
+
 // FIXME: debug
 void createTestEvents() {
-
   Serial.println("initializing test events");
 
   Event firstTestEvent = { 0, 2, LOW, false };
