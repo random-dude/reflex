@@ -52,4 +52,5 @@ void readAllButtons() {
   if (plusButton.lastState && minusButton.lastState){
     Serial.println("plus and minus pressed at the same time -> entering setup mode");
   }
+  // TODO: get buttons states
 }

@@ -5,8 +5,6 @@
 // TODO: https://github.com/PaintYourDragon/Adafruit_GC9A01A/blob/main/examples/graphicstest/graphicstest.ino
 // TODO: move modes outside of this files
 // TODO: move LCD outside of this files
-// TODO: move ElectroMagnets outside of this files
-// TODO: write electromagnets selection and schedule
 
 const uint8_t rbgLedPins[3] = { 1, 2, 3 };
 const uint8_t NO_LIGHT[3] = { 0, 0, 0 };
@@ -46,7 +44,7 @@ void setRGBled(uint8_t RGBvalue[]) {
   }
 }
 
-void scheduleElectroMagnetsdrops(const uint8_t min, const uint8_t max, uint8_t emPins[electroMagnetsCount]) {
+void scheduleElectroMagnetsdrops(const unsigned long min, const unsigned long max, uint8_t emPins[electroMagnetsCount]) {
   // first we shuffle the emPins array at random
   for (uint8_t i = 0; i < electroMagnetsCount; i++) {
     uint8_t n = random(0, electroMagnetsCount);
@@ -56,11 +54,13 @@ void scheduleElectroMagnetsdrops(const uint8_t min, const uint8_t max, uint8_t e
   }
 
   // then we schedule an event for each pin at a random delay between min and max
+  unsigned long timestamp = millis();
   for (uint8_t i = 0; i < electroMagnetsCount; i++) {
-    const uint8_t delay = random(min, max);
+    const unsigned long delay = random(min, max);
+    timestamp = timestamp + delay;
     const uint8_t pin = emPins[i];
-    Event event = { 0, pin, (uint8_t)LOW, false };
-    scheduleEvent(event, delay);
+    Event event = { timestamp, pin, (uint8_t)LOW, false };
+    scheduleEvent(event);
   }
 }
 
@@ -103,7 +103,8 @@ void setup() {
   setupButtons();
   clearScheduler();
   createTestEvents();
-  scheduleElectroMagnetsdrops(1, 1, electroMagnetPins);
+  // FIXME: debug
+  scheduleElectroMagnetsdrops(3000, 10000, electroMagnetPins);
 
   Serial.println("setup done");
 }

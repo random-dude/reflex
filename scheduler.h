@@ -12,7 +12,7 @@ struct Event {
 void clearScheduler();
 void createTestEvents();
 void executeScheduledEvents();
-void scheduleEvent(Event event, unsigned int delay);
+void scheduleEvent(Event event);
 void offsetAllSchedules(const unsigned long duration);
 
 #endif

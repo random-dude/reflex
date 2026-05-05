@@ -8,8 +8,7 @@ Event scheduledEvents[EVENT_BUFFER_SIZE];
 uint8_t eventIndex = 0;
 
 // add delayed events to the scheduler's buffer
-void scheduleEvent(Event event, unsigned int delay = 0) {
-  if (delay > 0) event.timestamp = millis() + delay;
+void scheduleEvent(Event event) {
   event.isDone = false;
   scheduledEvents[eventIndex] = event;
   if (eventIndex < EVENT_BUFFER_SIZE - 1) eventIndex++;
@@ -81,11 +80,10 @@ void offsetAllSchedules(const unsigned long duration) {
 // FIXME: debug
 void createTestEvents() {
   Serial.println("initializing test events");
-
-  Event firstTestEvent = { 0, 2, LOW, false };
-  scheduleEvent(firstTestEvent, 2000);
-  Event secondTestEvent = { 0, 4, LOW, false };
-  scheduleEvent(secondTestEvent, 4000);
-  Event thirdTestEvent = { 0, 5, LOW, false };
-  scheduleEvent(thirdTestEvent, 6000);
+  Event firstTestEvent = {millis()+2000 , 2, LOW, false };
+  scheduleEvent(firstTestEvent);
+  Event secondTestEvent = { millis()+4000, 4, LOW, false };
+  scheduleEvent(secondTestEvent);
+  Event thirdTestEvent = { millis()+6000, 5, LOW, false };
+  scheduleEvent(thirdTestEvent);
 }
