@@ -1,20 +1,17 @@
 #ifndef SETTINGS_H
 #define SETTINGS_H
 
+#include "Arduino.h"
 #define PROFILES_COUNT 3
 
 struct Profile {
-  // TODO
+  unsigned long minDelay;
+  unsigned long maxDelay;
+  uint16_t color;
 };
 
-// settings
-//  10 profiles with min drop time and max drop time
-void readSettings() {
-  // TODO: read from eeprom or use default settings
-}
-void writeSettings() {
-  // TODO: write to eeprom
-}
+Profile *readSettings();
+void writeSettings();
 
 
 #endif
