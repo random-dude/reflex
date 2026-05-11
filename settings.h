@@ -10,8 +10,14 @@ struct Profile {
   uint16_t color;
 };
 
+struct EEPROM_Profile {
+  Profile profile;
+  uint8_t selectedProfile;
+  uint8_t checksum;
+};
+
 Profile *readSettings();
-void writeSettings();
+void saveSettings(Profile *profile, uint8_t selectedProfile);
 
 
 #endif

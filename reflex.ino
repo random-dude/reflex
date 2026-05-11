@@ -3,6 +3,7 @@
 #include "EM.h"
 #include "settings.h"
 #include "display.h"
+#include "settings.h"
 
 // TODO: https://github.com/PaintYourDragon/Adafruit_GC9A01A/blob/main/examples/graphicstest/graphicstest.ino
 // TODO: move modes outside of this files
@@ -23,6 +24,9 @@ enum Mode {
 };
 
 Mode currentMode = OFF;
+
+Profile *currentSettings;
+uint8_t selectedProfile;
 
 void setCurrentMode(Mode mode) {
   if (mode == OFF || mode == SETUP) {
@@ -89,8 +93,9 @@ void setup() {
   setupButtons();
   setupDisplay();
   clearScheduler();
-  createTestEvents();
-  // FIXME: debug
+  currentSettings = readSettings();
+  createTestEvents(); // FIXME: debug
+
   scheduleElectroMagnetsdrops(3000, 10000, electroMagnetPins);
 
   Serial.println("setup done");
